@@ -1,0 +1,75 @@
+{% extends 'book_store/layout.html' %} {% block title %}削除済み書店一覧{%endblock %}
+{% block content %}
+<div class="user_info">
+  <span>ログイン中: {{ request.session.employee_name }} さん</span>
+  <a href="{% url 'book_store:logout' %}" class="logout_link">ログアウト</a>
+</div>
+
+<h1>削除済み書店一覧</h1>
+
+<!-- 絞り込み検索フォーム -->
+<form method="post" class="inline-form" style="margin-bottom: 16px">
+  {% csrf_token %}
+  <input
+    type="text"
+    name="bs_code"
+    placeholder="書店コード"
+    style="width: 120px" />
+  <input type="text" name="bs_name" placeholder="書店名" style="width: 180px" />
+  <button type="submit">検索</button>
+  <a href="{% url 'book_store:bs_deleted_list' %}">
+    <button type="button">一覧表示</button>
+  </a>
+</form>
+
+{% if bookstores %}
+<table class="search_table">
+  <thead>
+    <tr>
+      <th>書店コード</th>
+      <th>書店名</th>
+      <th>電話番号</th>
+      <th>郵便番号</th>
+      <th>住所</th>
+      <th>割引率</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for bookstore in bookstores %}
+    <tr>
+      <td>{{ bookstore.bs_code }}</td>
+      <td>{{ bookstore.bs_name }}</td>
+      <td>{{ bookstore.tel_no }}</td>
+      <td>{{ bookstore.address_number }}</td>
+      <td>{{ bookstore.address }}</td>
+      <td style="text-align: right">{{ bookstore.sale }}</td>
+      <td style="text-align: center">
+        <form
+          method="post"
+          action="{% url 'book_store:bs_restore' bookstore.bs_code %}"
+          style="display: inline">
+          {% csrf_token %}
+          <button
+            type="submit"
+            style="display: inline-block; padding: 2px 10px">
+            復元
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p style="text-align: center; margin: 24px 0">
+  削除済みの書店データはありません。
+</p>
+{% endif %}
+
+<div style="text-align: center; margin-top: 20px">
+  <a href="{% url 'book_store:bs_search' %}">
+    <button type="button" style="display: inline-block">書店検索に戻る</button>
+  </a>
+</div>
+{% endblock %}

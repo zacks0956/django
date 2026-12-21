@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{{ title }}{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'styles.css' %}" />
+    {% block extra_head %}{% endblock %}
+  </head>
+
+  <body>
+    <div class="body_content">
+      <div class="body_content_inner">{% block content %}{% endblock %}</div>
+    </div>
+  </body>
+</html>

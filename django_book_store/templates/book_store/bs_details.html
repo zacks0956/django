@@ -1,0 +1,69 @@
+{% extends 'book_store/layout.html' %} {% block title %}書店詳細{% endblock %}
+{% block content %} {% if error_message %}
+<p class="error_message">{{ error_message }}</p>
+{% endif %}
+
+<div class="user_info">
+  <span>ログイン中: {{ request.session.employee_name }} さん</span>
+  <a href="{% url 'book_store:logout' %}" class="logout_link">ログアウト</a>
+</div>
+
+<h1>書店詳細</h1>
+
+<table border="1">
+  <tr>
+    <th>書店コード</th>
+    <td>{{ bookstore.bs_code }}</td>
+  </tr>
+  <tr>
+    <th>書店名</th>
+    <td>{{ bookstore.bs_name }}</td>
+  </tr>
+  <tr>
+    <th>電話番号</th>
+    <td>{{ bookstore.tel_no }}</td>
+  </tr>
+  <tr>
+    <th>郵便番号</th>
+    <td>{{ bookstore.address_number }}</td>
+  </tr>
+  <tr>
+    <th>住所</th>
+    <td>{{ bookstore.address }}</td>
+  </tr>
+  <tr>
+    <th>割引率</th>
+    <td>{{ bookstore.sale }}</td>
+  </tr>
+</table>
+
+<div style="text-align: center; margin-top: 20px">
+  <a href="{% url 'book_store:bs_update' bookstore.bs_code %}">
+    <button type="button" style="display: inline-block">更新</button>
+  </a>
+  <a href="{% url 'book_store:bs_delete' bookstore.bs_code %}">
+    <button type="button" style="display: inline-block">削除</button>
+  </a>
+</div>
+
+<div style="text-align: center; margin-top: 20px">
+  <!-- 集計系ボタンの横並びエリア -->
+  <div style="display: flex; gap: 8px; margin-bottom: 12px">
+    <a href="{% url 'book_store:order_month' bookstore.bs_code %}">
+      <button type="button">月別受注明細</button>
+    </a>
+    <a href="{% url 'book_store:order_year' bookstore.bs_code %}">
+      <button type="button">年別受注明細</button>
+    </a>
+    <a href="{% url 'book_store:order_book' bookstore.bs_code %}">
+      <button type="button">商品別受注計</button>
+    </a>
+  </div>
+
+  <div style="text-align: center; margin-top: 16px">
+    <a href="{% url 'book_store:bs_search' %}">
+      <button type="button" style="display: inline-block">一覧に戻る</button>
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'book_store/layout.html' %} {% block title %}メニュー{% endblock %}
+{% block content %}
+<div class="user_info">
+  <span>ログイン中: {{ request.session.employee_name }} さん</span>
+  <a href="{% url 'book_store:logout' %}" class="logout_link">ログアウト</a>
+</div>
+
+<h1>書店管理メニュー</h1>
+
+<div class="menu_list">
+  <a href="{% url 'book_store:bs_search' %}" class="menu_btn">書店検索</a>
+  <a href="{% url 'book_store:bs_register' %}" class="menu_btn">書店登録</a>
+  <a href="{% url 'book_store:book_search' %}" class="menu_btn">書籍検索</a>
+  <a href="{% url 'book_store:bs_deleted_list' %}" class="menu_btn">削除済み書店</a>
+  <a href="{% url 'book_store:order_ranking' %}" class="menu_btn">書店別受注ランキング</a>
+  <a href="{% url 'book_store:bs_export_csv' %}" class="menu_btn">書店一覧CSV出力</a>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'book_store/layout.html' %} {% block title %}書店詳細{% endblock %}
+{% block content %}
+<div class="user_info">
+  <span>ログイン中: {{ request.session.employee_name }} さん</span>
+  <a href="{% url 'book_store:logout' %}" class="logout_link">ログアウト</a>
+</div>
+
+<h1>商品書籍別受注集計</h1>
+<p>
+   <h2>{{ bookstore.bs_name }} ({{ bookstore.bs_code }})</h2>
+</p>
+
+<table class="search_table">
+  <thead>
+    <tr>
+      <th>書籍コード</th>
+      <th>書籍名</th>
+      <th>単価</th>
+      <th>受注数量合計</th>
+      <th>受注金額合計</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in book_orders %}
+    <tr>
+      <td style="text-align: center">{{ item.book_code }}</td>
+      <td>{{ item.book_name }}</td>
+      <td style="text-align: right">{{ item.price }} 円</td>
+      <td style="text-align: right">{{ item.total_quantity }}</td>
+      <td style="text-align: right">{{ item.total_price }} 円</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" style="text-align: center">受注データが存在しません。</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  {% if book_orders %}
+  <tfoot>
+    <tr>
+      <th colspan="3" style="text-align: center">総合計</th>
+      <th style="text-align: right">{{ total_qty }}</th>
+      <th style="text-align: right">{{ total_price }} 円</th>
+    </tr>
+  </tfoot>
+  {% endif %}
+</table>
+
+<br />
+<a href="{% url 'book_store:bs_detail' bookstore.bs_code %}">
+  <button type="button">書店詳細に戻る</button>
+</a>
+{% endblock %}

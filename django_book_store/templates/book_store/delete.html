@@ -1,0 +1,50 @@
+{% extends 'book_store/layout.html' %} {% block title %}書店削除{% endblock %}
+{% block content %}
+<div class="user_info">
+  <span>ログイン中: {{ request.session.employee_name }} さん</span>
+  <a href="{% url 'book_store:logout' %}" class="logout_link">ログアウト</a>
+</div>
+
+<h1>書店削除確認</h1>
+
+<p class="error_message" style="font-weight: bold">
+  以下の書店を削除します。よろしいですか？
+</p>
+
+<table class="register_table">
+  <tr>
+    <th>書店コード</th>
+    <td>{{ bookstore.bs_code }}</td>
+  </tr>
+  <tr>
+    <th>書店名</th>
+    <td>{{ bookstore.bs_name }}</td>
+  </tr>
+  <tr>
+    <th>電話番号</th>
+    <td>{{ bookstore.tel_no }}</td>
+  </tr>
+  <tr>
+    <th>郵便番号</th>
+    <td>{{ bookstore.address_number }}</td>
+  </tr>
+  <tr>
+    <th>住所</th>
+    <td>{{ bookstore.address }}</td>
+  </tr>
+  <tr>
+    <th>割引率</th>
+    <td>{{ bookstore.sale }}</td>
+  </tr>
+</table>
+
+<form method="post" style="margin-top: 20px">
+  {% csrf_token %}
+  <div class="register_btn_group">
+    <button type="submit">削除実行</button>
+    <a href="{% url 'book_store:bs_search' %}">
+      <button type="button">キャンセル</button>
+    </a>
+  </div>
+</form>
+{% endblock %}

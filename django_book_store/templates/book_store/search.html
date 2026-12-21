@@ -1,0 +1,69 @@
+{% extends 'book_store/layout.html' %} {% block title %}書店検索{% endblock %}
+{% block content %} {% if error_message %}
+<p class="error_message">{{ error_message }}</p>
+{% endif %} {% if bookstores %}
+<h1>書店一覧</h1>
+
+<div class="search-container">
+  <form method="post" class="inline-form">
+    {% csrf_token %}
+    <label for="bs_code">書店コード:</label>
+    <input type="text" id="bs_code" name="bs_code" required />
+    <button type="submit">検索</button>
+  </form>
+
+  <form
+    method="get"
+    action="{% url 'book_store:bs_search' %}"
+    class="inline-form">
+    <button type="submit">一覧表示</button>
+    <a href="{% url 'book_store:bs_export_csv' %}">
+      <button type="button" class="btn_inline">CSV出力（有効全件）</button>
+    </a>
+  </form>
+</div>
+
+<table class="search_table">
+  <thead>
+    <tr>
+      <th>書店コード</th>
+      <th>書店名</th>
+      <th>電話番号</th>
+      <th>郵便番号</th>
+      <th>住所</th>
+      <th>割引率</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for bookstore in bookstores %}
+    <tr>
+      <td>
+        <a href="{% url 'book_store:bs_detail' bookstore.bs_code %}">
+          {{ bookstore.bs_code }}
+        </a>
+      </td>
+      <td>{{ bookstore.bs_name }}</td>
+      <td>{{ bookstore.tel_no }}</td>
+      <td>{{ bookstore.address_number }}</td>
+      <td>{{ bookstore.address }}</td>
+      <td>{{ bookstore.sale }}</td>
+      <td>
+        <span class="action_links">
+          <a href="{% url 'book_store:bs_update' bookstore.bs_code %}">更新</a>
+          <a href="{% url 'book_store:bs_delete' bookstore.bs_code %}">削除</a>
+        </span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<!--メニューに戻る-->
+<a href="{% url 'book_store:index' %}">
+  <button type="submit">メニューに戻る</button>
+</a>
+
+{% else %}
+<p>書店がありません。</p>
+
+{% endif %} {% endblock %}

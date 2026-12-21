@@ -1,0 +1,219 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #f7f7f7;
+  color: #222;
+  font-family: sans-serif;
+  font-size: 16px;
+}
+
+a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.body_content {
+  width: 100%;
+  max-width: fit-content;
+  min-width: 300px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 24px;
+}
+
+.body_content_inner {
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ログイン画面用テーブル */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.login_table td {
+  padding: 6px 8px;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 6px 10px;
+}
+
+button {
+  cursor: pointer;
+  margin: 0;
+  display: block;
+}
+
+/* エラーメッセージ */
+.error_message {
+  color: red;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* メニュー画面：ユーザー情報 */
+.user_info {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.logout_link {
+  margin-left: 12px;
+  color: #c00;
+  text-decoration: underline;
+}
+
+.logout_link:hover {
+  color: #900;
+}
+
+/* メニュー画面：ボタン一覧 */
+.menu_list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.menu_btn {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  background: #eee;
+  color: #222;
+  text-decoration: none;
+  border: 1px solid #ccc;
+  font-weight: bold;
+}
+
+.menu_btn:hover {
+  background: #ddd;
+}
+
+table.search_table {
+  margin: 10px;
+  font-size: 14pt;
+}
+
+table.search_table tr th {
+  background-color: rgb(58, 79, 116);
+  color: white;
+  padding: 2px 10px;
+  border-width: 2px;
+}
+
+table.search_table tr td {
+  background-color: #eee;
+  color: #666;
+  padding: 2px 10px;
+  border-width: 2px;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.inline-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action_links {
+  display: inline-flex;
+  gap: 8px;
+}
+
+table.search_table td:last-child {
+  text-align: center;
+}
+
+/* テーブルの余白と罫線 */
+table.register_table th,
+table.register_table td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+}
+
+table.register_table th {
+  background-color: #eee;
+  text-align: right;
+  width: 120px;
+}
+
+/* ボタンの横並びとマージン */
+.register_btn_group {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+
+/* 注記・サブ情報テキスト */
+.sub_note {
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* 集計期間などの案内テキスト */
+.summary_info {
+  margin: 12px 10px 4px;
+  font-size: 15px;
+}
+
+/* データ0件時のメッセージ */
+.empty_message {
+  text-align: center;
+  margin: 24px 0;
+  color: #666;
+}
+
+/* ランキングテーブル用のセル配置調整（既存の search_table を補完） */
+table.search_table td.text_center {
+  text-align: center;
+}
+
+table.search_table td.text_right,
+table.search_table td.text_right:last-child {
+  text-align: right;
+}
+
+.deleted_badge {
+  color: #888;
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+/* 画面下部の戻るボタン等の中央配置エリア */
+.bottom_btn_area {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* button の既定 display: block を打ち消して中央揃え・横並び可能にする */
+.btn_inline {
+  display: inline-block;
+}
